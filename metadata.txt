@@ -10,9 +10,9 @@ email=payip28muhammad@apps.ipb.ac.id
 
 about=LULC Carbon Stock Estimator is a QGIS plugin designed to estimate Above-Ground Biomass (AGB), Above-Ground Carbon (AGC), optional Below-Ground Carbon (BGC), and CO2-equivalent stocks across landscapes using Land Use/Land Cover (LULC) data. Key Features: Dual Input Support for classified LULC rasters (GeoTIFF) and LULC vector polygons (Shapefile/GeoPackage); built-in universal lookup table with default Mean AGB and Mean AGC (ton/ha) reference values for 23 Indonesian land cover classes based on SNI 7645:2010 and Indonesian forestry carbon accounting standards (KHT.IK02.053.01), supporting universal numeric IDs (1-23), SNI/KLHK acronyms, and 4/5-digit KLHK codes; flexible GUI with inline editing of carbon factors, custom CSV/JSON lookup import/export, and dynamic carbon fraction adjustment; and spatial & tabular outputs including CSV/Excel reports, spatial carbon density GeoTIFF rasters (ton C/ha), and enriched vector layers.
 
-tracker=https://github.com/muhammad-parif/lulc-carbon-estimator/issues
-repository=https://github.com/muhammad-parif/lulc-carbon-estimator
-homepage=https://github.com/muhammad-parif/lulc-carbon-estimator
+tracker=https://github.com/muhammad-parif/lulc_carbon_estimator/issues
+repository=https://github.com/muhammad-parif/lulc_carbon_estimator.git
+homepage=https://github.com/muhammad-parif/lulc_carbon_estimator
 tags=analysis, biomass, carbon, forestry, lulc, land cover, raster, vector, sni 7645
 category=Plugins
 icon=icon.png
