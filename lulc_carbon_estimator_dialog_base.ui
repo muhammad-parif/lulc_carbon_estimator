@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LULCCarbonEstimatorDialogBase</class>
+ <widget class="QDialog" name="LULCCarbonEstimatorDialogBase">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>920</width>
+    <height>660</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>LULC Carbon Stock Estimator (SNI 7645:2010 &amp; Tosiani 2015)</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="headerFrame">
+     <property name="styleSheet">
+      <string notr="true">QFrame { background-color: #1B4332; border-radius: 6px; padding: 8px; }</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <layout class="QVBoxLayout" name="headerLayout">
+      <item>
+       <widget class="QLabel" name="lblTitle">
+        <property name="styleSheet">
+         <string notr="true">color: #FFFFFF; font-size: 16px; font-weight: bold;</string>
+        </property>
+        <property name="text">
+         <string>LULC Carbon Stock Estimator</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblSubtitle">
+        <property name="styleSheet">
+         <string notr="true">color: #D8F3DC; font-size: 11px;</string>
+        </property>
+        <property name="text">
+         <string>Estimasi Cadangan Biomassa &amp; Karbon Berbasis Penutup Lahan (Raster &amp; Vektor) — Acuan SNI 7645:2010, Tosiani (2015), &amp; SKKNI KHT.IK02.053.01</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tabInput">
+      <attribute name="title">
+       <string>1. Input &amp; Parameter</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabInputLayout">
+       <item>
+        <widget class="QGroupBox" name="grpSource">
+         <property name="title">
+          <string>1. Sumber Data Penutup Lahan (LULC Input)</string>
+         </property>
+         <layout class="QGridLayout" name="srcLayout">
+          <item row="0" column="0" colspan="3">
+           <layout class="QHBoxLayout" name="modeBox">
+            <item>
+             <widget class="QRadioButton" name="rb_raster">
+              <property name="text">
+               <string>Raster LULC (.tif, .img, GEE/SCP Classification)</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="rb_vector">
+              <property name="text">
+               <string>Vektor Poligon LULC (.shp, .gpkg, Peta KLHK)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacerMode">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblLayer">
+            <property name="text">
+             <string>Layer Input:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="2">
+           <widget class="QgsMapLayerComboBox" name="cmb_layer"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lbl_band">
+            <property name="text">
+             <string>Band Raster:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="spn_band">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>99</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QCheckBox" name="chk_ignore_nodata">
+            <property name="text">
+             <string>Abaikan nilai NoData raster</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lbl_field">
+            <property name="text">
+             <string>Kolom Kelas (Kode / ACR / Nama):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QgsFieldComboBox" name="cmb_field"/>
+          </item>
+          <item row="3" column="2">
+           <widget class="QCheckBox" name="chk_selected_only">
+            <property name="text">
+             <string>Hanya fitur terpilih (selected features)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLabel" name="lbl_layer_info">
+            <property name="styleSheet">
+             <string notr="true">background-color: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 4px; padding: 6px; color: #334155;</string>
+            </property>
+            <property name="text">
+             <string>Info Layer: Pilih layer untuk melihat CRS dan resolusi.</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grpParams">
+         <property name="title">
+          <string>2. Parameter Penghitungan Karbon (Fleksibel)</string>
+         </property>
+         <layout class="QGridLayout" name="paramLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="lblCf">
+            <property name="text">
+             <string>Carbon Fraction (CF / Faktor Konversi Biomassa):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="spn_cf">
+            <property name="decimals">
+             <number>4</number>
+            </property>
+            <property name="minimum">
+             <double>0.010000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.010000000000000</double>
+            </property>
+            <property name="value">
+             <double>0.470000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QCheckBox" name="chk_auto_agc">
+            <property name="text">
+             <string>Otomatis hitung Mean AGC = Mean AGB × CF saat tabel diedit</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="3">
+           <widget class="QCheckBox" name="chk_include_bgb">
+            <property name="text">
+             <string>Sertakan Below-Ground Biomass &amp; Carbon (BGB/BGC) via Nisbah Akar-Pucuk (Tabel 3 IPCC)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="3">
+           <widget class="QCheckBox" name="chk_include_co2e">
+            <property name="text">
+             <string>Hitung Ekuivalen CO₂ (CO₂e = Total Karbon × 44/12)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grpSpatial">
+         <property name="title">
+          <string>3. Output Peta Spasial ke Kanvas QGIS (Opsional)</string>
+         </property>
+         <layout class="QGridLayout" name="spLayout">
+          <item row="0" column="0" colspan="3">
+           <widget class="QCheckBox" name="chk_create_spatial">
+            <property name="text">
+             <string>Buat layer peta distribusi karbon (Raster GeoTIFF ton C/ha atau Vektor Poligon ber-atribut)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblRasterOut">
+            <property name="text">
+             <string>Path Output Raster (kosongkan = temporary):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="txt_raster_out">
+            <property name="placeholderText">
+             <string>Otomatis temporary GeoTIFF jika dikosongkan...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="btn_browse_raster">
+            <property name="text">
+             <string>Browse...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacerTab1">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabLookup">
+      <attribute name="title">
+       <string>2. Tabel Kelas &amp; Faktor Karbon</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabLookupLayout">
+       <item>
+        <widget class="QLabel" name="lblInfoLookup">
+         <property name="text">
+          <string>Pemetaan Kode Kelas Universal (1–23), Kode KLHK (2001–50011), atau Kode Kustom: Klik 'Scan Kelas dari Layer' untuk mendeteksi kode piksel/atribut layer secara otomatis dan mencocokkannya dengan standar SNI 7645:2010.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="toolbarLookup">
+         <item>
+          <widget class="QPushButton" name="btn_scan_layer">
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #2D6A4F; color: white; font-weight: bold; padding: 6px 12px; border-radius: 4px; } QPushButton:hover { background-color: #1B4332; }</string>
+           </property>
+           <property name="text">
+            <string>Scan Kelas dari Layer</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cmb_preset">
+           <item>
+            <property name="text">
+             <string>Preset: 23 Kelas Universal SNI/KLHK (Kode 1–23)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Preset: 5 Kelas Sederhana (GEE / Remote Sensing)</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_load_preset">
+           <property name="text">
+            <string>Muat Preset</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacerLookup">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_add_row">
+           <property name="text">
+            <string>+ Baris</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_del_row">
+           <property name="text">
+            <string>- Hapus</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_import_csv">
+           <property name="text">
+            <string>Import CSV/JSON</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_export_csv">
+           <property name="text">
+            <string>Simpan CSV/JSON</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tbl_lookup">
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <column>
+          <property name="text">
+           <string>Kode / Nilai Layer</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Akronim (ACR)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Nama Kelas Penutup Lahan</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Mean AGB (ton/ha)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Mean AGC (ton/ha)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Nisbah Akar-Pucuk (NAP)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Luas Terdeteksi (ha)</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabResults">
+      <attribute name="title">
+       <string>3. Hasil &amp; Ekspor</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="tabResultsLayout">
+       <item>
+        <widget class="QFrame" name="kpiFrame">
+         <property name="styleSheet">
+          <string notr="true">QFrame { background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; padding: 6px; }</string>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <layout class="QGridLayout" name="kpiGrid">
+          <item row="0" column="0">
+           <widget class="QLabel" name="lbl_kpi_area">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Total Luas: - ha</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="lbl_kpi_agb">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Total AGB: - ton</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="lbl_kpi_agc">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Total AGC: - ton C</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lbl_kpi_bgc">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Total BGC: - ton C</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="lbl_kpi_totc">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Total Karbon: - ton C</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLabel" name="lbl_kpi_co2e">
+            <property name="styleSheet">
+             <string notr="true">font-weight: bold; font-size: 12px; color: #0F172A; border: none;</string>
+            </property>
+            <property name="text">
+             <string>Ekuivalen CO₂: - ton CO₂e</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tbl_results">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <column>
+          <property name="text">
+           <string>Kode</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>ACR</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Kelas Penutup Lahan</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Luas (ha)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Luas (%)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Mean AGC (ton/ha)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Total AGB (ton)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Total AGC (ton C)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Total BGC (ton C)</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Total Karbon (ton C)</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="exportBar">
+         <item>
+          <widget class="QPushButton" name="btn_export_result_csv">
+           <property name="text">
+            <string>Export Hasil ke CSV</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_export_result_xlsx">
+           <property name="text">
+            <string>Export Hasil ke Excel (.xlsx)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacerExport">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottomLayout">
+     <item>
+      <widget class="QProgressBar" name="progress_bar">
+       <property name="value">
+        <number>0</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_calculate">
+       <property name="styleSheet">
+        <string notr="true">QPushButton { background-color: #1B4332; color: white; font-weight: bold; font-size: 13px; padding: 8px 18px; border-radius: 5px; } QPushButton:hover { background-color: #2D6A4F; }</string>
+       </property>
+       <property name="text">
+        <string>Hitung Cadangan Karbon</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_close">
+       <property name="styleSheet">
+        <string notr="true">padding: 8px 14px;</string>
+       </property>
+       <property name="text">
+        <string>Tutup</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QgsFieldComboBox</class>
+   <extends>QComboBox</extends>
+   <header>qgis.gui</header>
+  </customwidget>
+  <customwidget>
+   <class>QgsMapLayerComboBox</class>
+   <extends>QComboBox</extends>
+   <header>qgis.gui</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
