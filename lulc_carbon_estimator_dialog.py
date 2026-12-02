@@ -43,6 +43,7 @@ from qgis.core import (
     QgsGradientColorRamp,
     QgsGraduatedSymbolRenderer,
     QgsMapLayerProxyModel,
+    QgsMessageLog,
     QgsPointXY,
     QgsProject,
     QgsRasterLayer,
@@ -63,6 +64,9 @@ SELECT_ROWS = getattr(QAbstractItemView, "SelectionBehavior", QAbstractItemView)
 NO_EDIT_TRIGGERS = getattr(QAbstractItemView, "EditTrigger", QAbstractItemView).NoEditTriggers
 RAMP_INTERPOLATED = getattr(QgsColorRampShader, "Type", QgsColorRampShader).Interpolated
 GRADUATED_QUANTILE = getattr(QgsGraduatedSymbolRenderer, "Mode", QgsGraduatedSymbolRenderer).Quantile
+LAYER_FILTER_RASTER = getattr(QgsMapLayerProxyModel, "Filter", QgsMapLayerProxyModel).RasterLayer
+LAYER_FILTER_POLYGON = getattr(QgsMapLayerProxyModel, "Filter", QgsMapLayerProxyModel).PolygonLayer
+MSG_LEVEL_SUCCESS = getattr(Qgis, "MessageLevel", Qgis).Success
 
 if Qgis.QGIS_VERSION_INT >= 33800:
     from qgis.PyQt.QtCore import QMetaType
@@ -277,9 +281,9 @@ class LULCCarbonEstimatorDialog(QDialog, FORM_CLASS):
     def _on_input_mode_changed(self):
         is_raster = self.rb_raster.isChecked()
         if is_raster:
-            self.cmb_layer.setFilters(QgsMapLayerProxyModel.RasterLayer)
+            self.cmb_layer.setFilters(LAYER_FILTER_RASTER)
         else:
-            self.cmb_layer.setFilters(QgsMapLayerProxyModel.PolygonLayer)
+            self.cmb_layer.setFilters(LAYER_FILTER_POLYGON)
 
         self.lbl_band.setVisible(is_raster)
         self.spn_band.setVisible(is_raster)
@@ -799,7 +803,7 @@ class LULCCarbonEstimatorDialog(QDialog, FORM_CLASS):
                 self.iface.messageBar().pushMessage(
                     "LULC Carbon Estimator",
                     f"Selesai! Total Luas: {sum_area:,.2f} ha | Total Karbon: {sum_carbon:,.2f} ton C",
-                    level=Qgis.Success,
+                    level=MSG_LEVEL_SUCCESS,
                     duration=6,
                 )
         except Exception as exc:
@@ -1012,8 +1016,11 @@ class LULCCarbonEstimatorDialog(QDialog, FORM_CLASS):
                 QgsSymbol.defaultSymbol(out_layer.geometryType()), ramp
             )
             out_layer.setRenderer(renderer)
-        except Exception:
-            pass
+        except Exception as exc:
+            QgsMessageLog.logMessage(
+                f"Simbologi otomatis tidak dapat diterapkan: {exc}",
+                "LULC Carbon Estimator",
+            )
         QgsProject.instance().addMapLayer(out_layer)
 
     def _export_results_csv(self):
